@@ -22,8 +22,7 @@
     <input type="text" class="search-box" placeholder="Tìm kiếm theo tên hạt giống">
 
     <button class="btn btn-primary">Tìm Kiếm</button>
-    <button class="btn btn-success">Thêm Hạt Giống</button>
-
+    <a href="/seeds/add" class="btn btn-success">Thêm Hạt Giống</a>
     <table>
         <thead>
         <tr>
@@ -42,8 +41,8 @@
                 <td>${s.quantity}</td>
                 <td>${s.category.cateName}</td>
                 <td>
-                    <button class="btn-edit">Sửa</button>
-                    <button class="btn-delete">Xóa</button>
+                    <a href="/seeds/edit/${s.id}" class="btn-edit">Sửa</a>
+                    <a class="btn-delete">Xóa</a>
                 </td>
             </tr>
         </c:forEach>
@@ -53,7 +52,7 @@
 
     <div class="pagination">
         <c:forEach begin="1" end="${totalPages}" varStatus="loop">
-            <a href="/seeds?page=${loop.index}&limit=5&currentPage=${loop.index}" class="active">${loop.index}</a>
+            <a href="/seeds?page=${loop.index}&limit=5&currentPage=${loop.index}" class="${currentPage == loop.index ? 'active' : ''}">${loop.index}</a>
         </c:forEach>
 
     </div>

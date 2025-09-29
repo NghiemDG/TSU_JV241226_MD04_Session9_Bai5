@@ -11,4 +11,7 @@ public interface iSeesService {
     Long totalPages(int size);
     void initSeedData();
     void saveSeed(Seed seed);
+    Seed findByName(String name);
+    Seed findById(Long id);
+    void updateSeed(Seed seed);
 }

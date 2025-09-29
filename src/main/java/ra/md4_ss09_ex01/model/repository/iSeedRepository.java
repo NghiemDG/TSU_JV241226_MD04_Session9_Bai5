@@ -10,4 +10,7 @@ public interface iSeedRepository {
     List<Seed> findAll(int page, int size);
     Long totalPages(int size);
     void save(Seed seed);
+    Seed findByName(String name);
+    Seed findById(Long id);
+    void updateSeed(Seed seed);
 }

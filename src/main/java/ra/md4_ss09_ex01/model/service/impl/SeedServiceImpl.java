@@ -56,4 +56,19 @@ public class SeedServiceImpl implements iSeesService {
         seedRepository.save(new Seed(null, "Rau Má", 140, duocLieu));
         seedRepository.save(new Seed(null, "Tía Tô", 95, duocLieu));
     }
+
+    @Override
+    public Seed findByName(String name) {
+        return  seedRepository.findByName(name);
+    }
+
+    @Override
+    public Seed findById(Long id) {
+        return seedRepository.findById(id);
+    }
+
+    @Override
+    public void updateSeed(Seed seed) {
+        seedRepository.updateSeed(seed);
+    }
 }

@@ -15,6 +15,7 @@ import java.util.List;
 public class SeedRepositoryImpl implements iSeedRepository {
     @Autowired
     SessionFactory sessionFactory;
+
     @Override
     public List<Seed> findAll(int page, int size) {
         Session session = sessionFactory.openSession();
@@ -45,6 +46,38 @@ public class SeedRepositoryImpl implements iSeedRepository {
         } catch (Exception e) {
             tx.rollback();
         } finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public Seed findByName(String name) {
+        Session session = sessionFactory.openSession();
+        TypedQuery<Seed> query = session.createQuery("select S from Seed S where S.seedName = :name", Seed.class);
+        query.setParameter("name", name);
+        List<Seed> seeds = query.getResultList();
+        session.close();
+        return seeds.isEmpty() ? null : seeds.get(0);
+    }
+
+    @Override
+    public Seed findById(Long id) {
+        Session session = sessionFactory.openSession();
+        Seed seed = session.get(Seed.class, id);
+        session.close();
+        return seed;
+    }
+
+    @Override
+    public void updateSeed(Seed seed) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try {
+            session.update(seed);
+            tx.commit();
+        }  catch (Exception e) {
+            tx.rollback();
+        }  finally {
             session.close();
         }
     }
