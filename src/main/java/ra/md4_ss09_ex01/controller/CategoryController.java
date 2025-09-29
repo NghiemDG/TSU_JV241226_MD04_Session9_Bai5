@@ -12,9 +12,16 @@ import ra.md4_ss09_ex01.model.service.impl.CategoryServiceImpl;
 public class CategoryController {
     @Autowired
     CategoryServiceImpl categoryService;
-@GetMapping
-    public String category(Model model){
-    model.addAttribute("categories",categoryService.findAll());
-            return "list";
-}
+
+    @GetMapping
+    public String category(Model model) {
+        model.addAttribute("categories", categoryService.findAll());
+        return "list";
+    }
+
+    @GetMapping("/init")
+    public String init(Model model) {
+        categoryService.initData();
+        return "list";
+    }
 }

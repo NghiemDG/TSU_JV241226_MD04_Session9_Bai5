@@ -10,4 +10,5 @@ public interface iCategoryService {
     void save(Category category);
     void initData();
     List<Category> findAll();
+    Category findByName(String name);
 }

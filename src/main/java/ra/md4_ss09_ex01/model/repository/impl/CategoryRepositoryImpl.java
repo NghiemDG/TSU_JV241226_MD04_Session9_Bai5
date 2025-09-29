@@ -38,4 +38,16 @@ public class CategoryRepositoryImpl implements iCategoryRepository {
         ss.close();
         return list;
     }
+
+    @Override
+    public Category findByName(String name) {
+        Session ss = sessionFactory.openSession();
+        TypedQuery<Category> query = ss.createQuery("select c from Category c where c.cateName = :name", Category.class);
+        query.setParameter("name", name);
+        Category category = query.getSingleResult();
+        ss.close();
+        return category;
+    }
+
+
 }

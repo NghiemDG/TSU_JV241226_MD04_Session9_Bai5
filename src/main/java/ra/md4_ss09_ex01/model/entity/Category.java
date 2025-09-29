@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,4 +22,12 @@ public class Category {
     private String cateName;
     @Column(nullable = false, length = 200)
     private String description;
+    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
+    private List<Seed> seeds;
+    public Category(Long id, String cateName, String description) {
+        this.id = id;
+        this.cateName = cateName;
+        this.description = description;
+    }
+
 }

@@ -7,6 +7,6 @@
 <body>
 
 <br/>
-<a href="hello-servlet">Hello Servlet</a>
+<a href="/seeds">Danh sách hạt giống</a>
 </body>
 </html>

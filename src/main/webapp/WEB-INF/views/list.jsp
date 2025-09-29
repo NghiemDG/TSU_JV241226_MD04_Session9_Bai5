@@ -35,12 +35,12 @@
         </tr>
         </thead>
         <tbody>
-        <c:forEach items="${categories}" var="c">
+        <c:forEach items="${seeds}" var="s">
             <tr>
-                <td>${c.id}</td>
-                <td>${c.cateName}</td>
-                <td>100</td>
-                <td>${c.description}</td>
+                <td>${s.id}</td>
+                <td>${s.seedName}</td>
+                <td>${s.quantity}</td>
+                <td>${s.category.cateName}</td>
                 <td>
                     <button class="btn-edit">Sửa</button>
                     <button class="btn-delete">Xóa</button>
@@ -52,8 +52,10 @@
     </table>
 
     <div class="pagination">
-        <a href="#" class="active">1</a>
-        <a href="#">2</a>
+        <c:forEach begin="1" end="${totalPages}" varStatus="loop">
+            <a href="/seeds?page=${loop.index}&limit=5&currentPage=${loop.index}" class="active">${loop.index}</a>
+        </c:forEach>
+
     </div>
 </div>
 </body>

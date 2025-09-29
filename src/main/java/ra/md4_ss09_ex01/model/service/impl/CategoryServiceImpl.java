@@ -26,11 +26,15 @@ public class CategoryServiceImpl implements iCategoryService {
         cateRepo.save(new Category(null, "Cây ăn quả ngắn ngày", "Hạt giống cây ăn quả"));
         cateRepo.save(new Category(null, "Lương thực", "Các loại hạt giống ngũ cốc, đậu, mè"));
         cateRepo.save(new Category(null, "Cây dược liệu", "Hạt giống các loại cây thuốc, thảo mộc"));
-
     }
 
     @Override
     public List<Category> findAll() {
         return cateRepo.findAll();
+    }
+
+    @Override
+    public Category findByName(String name) {
+        return cateRepo.findByName(name);
     }
 }

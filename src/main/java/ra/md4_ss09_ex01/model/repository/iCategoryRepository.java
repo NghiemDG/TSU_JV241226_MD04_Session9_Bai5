@@ -9,4 +9,5 @@ import java.util.List;
 public interface iCategoryRepository {
     void save(Category category);
     List<Category> findAll();
+    Category findByName(String name);
 }
