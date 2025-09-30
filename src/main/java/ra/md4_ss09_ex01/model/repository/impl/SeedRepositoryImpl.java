@@ -17,9 +17,16 @@ public class SeedRepositoryImpl implements iSeedRepository {
     SessionFactory sessionFactory;
 
     @Override
-    public List<Seed> findAll(int page, int size) {
+    public List<Seed> findAll(int page, int size, String search) {
         Session session = sessionFactory.openSession();
-        TypedQuery<Seed> query = session.createQuery("select S from Seed S", Seed.class);
+        StringBuilder sb = new StringBuilder("select S from Seed S where 1=1 ");
+        if(search != null && !search.isEmpty()){
+            sb.append(" and S.seedName like :search ");
+        }
+        TypedQuery<Seed> query = session.createQuery(sb.toString(), Seed.class);
+        if(search != null && !search.isEmpty()){
+            query.setParameter("search", "%"+search+"%");
+        }
         query.setFirstResult((page - 1) * size);
         query.setMaxResults(size);
         List<Seed> seeds = query.getResultList();
@@ -28,9 +35,16 @@ public class SeedRepositoryImpl implements iSeedRepository {
     }
 
     @Override
-    public Long totalPages(int size) {
+    public Long totalPages(int size, String search) {
         Session session = sessionFactory.openSession();
-        TypedQuery<Long> query = session.createQuery("select count(S.id) from Seed S", Long.class);
+        StringBuilder sb = new StringBuilder("select count(S.id) from Seed S where 1=1 ");
+        if(search != null && !search.isEmpty()){
+            sb.append(" and S.seedName like :search ");
+        }
+        TypedQuery<Long> query = session.createQuery(sb.toString(), Long.class);
+        if(search != null && !search.isEmpty()){
+            query.setParameter("search", "%"+search+"%");
+        }
         Long totalPages = (long) Math.ceil((double) query.getSingleResult() / size);
         session.close();
         return totalPages;
@@ -78,6 +92,20 @@ public class SeedRepositoryImpl implements iSeedRepository {
         }  catch (Exception e) {
             tx.rollback();
         }  finally {
+            session.close();
+        }
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        try {
+            session.delete(findById(id));
+            tx.commit();
+        }   catch (Exception e) {
+            tx.rollback();
+        }   finally {
             session.close();
         }
     }

@@ -22,10 +22,12 @@ public class SeedController {
     @GetMapping
     public String findAll(Model model, @RequestParam(value = "page", defaultValue = "1") int page,
                           @RequestParam(value = "size", defaultValue = "5") int size,
-                          @RequestParam(value = "currentPage", defaultValue = "1") int currentPage) {
+                          @RequestParam(value = "currentPage", defaultValue = "1") int currentPage,
+                          @RequestParam(value = "search" , defaultValue = "") String search) {
+        model.addAttribute("search", search);
         model.addAttribute("currentPage", currentPage);
-        model.addAttribute("totalPages", seedService.totalPages(size));
-        model.addAttribute("seeds", seedService.findAll(page, size));
+        model.addAttribute("totalPages", seedService.totalPages(size,search));
+        model.addAttribute("seeds", seedService.findAll(page, size, search));
         return "list";
     }
 
@@ -49,7 +51,7 @@ public class SeedController {
             model.addAttribute("error", "Tên không được bỏ trống hoặc đã tồn tại");
             return "add";
         }
-        if (seed.getCategory().getId()==null || seed.getCategory().getId()==0) {
+        if (seed.getCategory().getId() == null || seed.getCategory().getId() == 0) {
             model.addAttribute("categories", categoryService.findAll());
             model.addAttribute("error", "Vui lòng chọn danh mục");
             return "add";
@@ -57,12 +59,14 @@ public class SeedController {
         seedService.saveSeed(seed);
         return "redirect:/seeds";
     }
+
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable("id") Long id, Model model) {
         model.addAttribute("categories", categoryService.findAll());
         model.addAttribute("seed", seedService.findById(id));
         return "edit";
     }
+
     @PostMapping("/edit/{id}")
     public String edit(@PathVariable("id") Long id, Model model, @ModelAttribute("seed") Seed seed) {
         model.addAttribute("categories", categoryService.findAll());
@@ -75,10 +79,15 @@ public class SeedController {
             model.addAttribute("error", "Tên hạt giống đã tồn tại!");
             return "edit";
         }
-        if (seed.getCategory().getId()==null || seed.getCategory().getId()==0) {
+        if (seed.getCategory().getId() == null || seed.getCategory().getId() == 0) {
             model.addAttribute("error", "Vui lòng chọn danh mục");
         }
         seedService.updateSeed(seed);
+        return "redirect:/seeds";
+    }
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable("id") Long id) {
+        seedService.deleteSeed(id);
         return "redirect:/seeds";
     }
 }

@@ -18,11 +18,11 @@
 <body>
 <div class="container">
     <h1>Danh sách Hạt Giống</h1>
-
-    <input type="text" class="search-box" placeholder="Tìm kiếm theo tên hạt giống">
-
-    <button class="btn btn-primary">Tìm Kiếm</button>
-    <a href="/seeds/add" class="btn btn-success">Thêm Hạt Giống</a>
+    <form method="get" action="/seeds">
+        <input type="text" name="search" class="search-box" placeholder="Tìm kiếm theo tên hạt giống" value="${search}">
+        <button class="btn btn-primary">Tìm Kiếm</button>
+    </form>
+    <button onclick="window.location.href='/seeds/add'" class="btn btn-success">Thêm Hạt Giống</button>
     <table>
         <thead>
         <tr>
@@ -42,7 +42,7 @@
                 <td>${s.category.cateName}</td>
                 <td>
                     <a href="/seeds/edit/${s.id}" class="btn-edit">Sửa</a>
-                    <a class="btn-delete">Xóa</a>
+                    <a href="/seeds/delete/${s.id}" onclick="return confirm('Bạn có chắc muốn xóa hoạt giống này không?')" class="btn-delete">Xóa</a>
                 </td>
             </tr>
         </c:forEach>
@@ -52,7 +52,7 @@
 
     <div class="pagination">
         <c:forEach begin="1" end="${totalPages}" varStatus="loop">
-            <a href="/seeds?page=${loop.index}&limit=5&currentPage=${loop.index}" class="${currentPage == loop.index ? 'active' : ''}">${loop.index}</a>
+            <a href="/seeds?page=${loop.index}&limit=5&currentPage=${loop.index}&search=${search}" class="${currentPage == loop.index ? 'active' : ''}">${loop.index}</a>
         </c:forEach>
 
     </div>

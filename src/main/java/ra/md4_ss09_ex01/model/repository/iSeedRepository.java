@@ -7,10 +7,11 @@ import java.util.List;
 
 @Repository
 public interface iSeedRepository {
-    List<Seed> findAll(int page, int size);
-    Long totalPages(int size);
+    List<Seed> findAll(int page, int size, String search);
+    Long totalPages(int size,String search);
     void save(Seed seed);
     Seed findByName(String name);
     Seed findById(Long id);
     void updateSeed(Seed seed);
+    void deleteById(Long id);
 }

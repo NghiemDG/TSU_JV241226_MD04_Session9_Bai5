@@ -18,13 +18,13 @@ public class SeedServiceImpl implements iSeesService {
     CategoryRepositoryImpl categoryRepository;
 
     @Override
-    public List<Seed> findAll(int page, int size) {
-        return  seedRepository.findAll(page, size);
+    public List<Seed> findAll(int page, int size, String search) {
+        return  seedRepository.findAll(page, size,search);
     }
 
     @Override
-    public Long totalPages(int size) {
-        return seedRepository.totalPages(size);
+    public Long totalPages(int size, String search) {
+        return seedRepository.totalPages(size,search);
     }
 
     @Override
@@ -70,5 +70,10 @@ public class SeedServiceImpl implements iSeesService {
     @Override
     public void updateSeed(Seed seed) {
         seedRepository.updateSeed(seed);
+    }
+
+    @Override
+    public void deleteSeed(Long id) {
+        seedRepository.deleteById(id);
     }
 }

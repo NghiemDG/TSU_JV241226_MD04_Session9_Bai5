@@ -7,11 +7,12 @@ import java.util.List;
 
 @Service
 public interface iSeesService {
-    List<Seed> findAll(int page, int size);
-    Long totalPages(int size);
+    List<Seed> findAll(int page, int size, String search);
+    Long totalPages(int size,String search);
     void initSeedData();
     void saveSeed(Seed seed);
     Seed findByName(String name);
     Seed findById(Long id);
     void updateSeed(Seed seed);
+    void deleteSeed(Long id);
 }
