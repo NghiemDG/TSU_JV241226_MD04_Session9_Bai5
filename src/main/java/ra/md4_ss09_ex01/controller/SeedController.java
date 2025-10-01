@@ -8,6 +8,7 @@ import ra.md4_ss09_ex01.model.entity.Seed;
 import ra.md4_ss09_ex01.model.service.impl.CategoryServiceImpl;
 import ra.md4_ss09_ex01.model.service.impl.SeedServiceImpl;
 
+import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 import java.util.List;
 
@@ -23,7 +24,11 @@ public class SeedController {
     public String findAll(Model model, @RequestParam(value = "page", defaultValue = "1") int page,
                           @RequestParam(value = "size", defaultValue = "5") int size,
                           @RequestParam(value = "currentPage", defaultValue = "1") int currentPage,
-                          @RequestParam(value = "search" , defaultValue = "") String search) {
+                          @RequestParam(value = "search" , defaultValue = "") String search,
+                          HttpSession session) {
+        if (session.getAttribute("loggedUser") == null) {
+            return "redirect:/login";
+        }
         model.addAttribute("search", search);
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", seedService.totalPages(size,search));

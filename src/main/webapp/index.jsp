@@ -7,6 +7,7 @@
 <body>
 
 <br/>
-<a href="/seeds">Danh sách hạt giống</a>
+<a href="/login">Đăng nhập</a>
+<a href="/register">Đăng ký</a>
 </body>
 </html>
